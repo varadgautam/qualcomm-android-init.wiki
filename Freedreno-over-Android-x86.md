@@ -1,7 +1,14 @@
 
-#### Android-x86 on IFC6410 with drm_gralloc + freedreno Build Steps
-#### Prep
-##### Get sources
+# Android-x86 on IFC6410 with drm_gralloc + freedreno Build Steps
+## Prep
+### Distro Config
+The android build uses a prebuilt i686 toolchain.  But it depends on some i686 base libs to be installed:
+#### Fedora
+```
+sudo dnf install libstdc++.i686 libgcc.i686 zlib.i686 glibc.i686
+```
+
+### Get sources
 0. [Install repo.](http://source.android.com/source/downloading.html#installing-repo)
 1. Get the source. Shallow syncing to save space (full source >30G):
     
@@ -19,13 +26,13 @@
 7. `mv android-x86/drm_gralloc android-x86/hardware/drm_gralloc`
 6. clone [integration-linux-qcomlt](https://git.linaro.org/landing-teams/working/qualcomm/kernel.git) (4.2; 5a8a0b0 tested)
 
-##### Patch sources
+### Patch sources
 1. apply `qualcomm-android-init/kernel-*` over kernel to disable GPU auth and get logger.
 2. apply `qualcomm-android-init/kitkat-x86-hacks-ifc6410.patch` to android-x86 ([use this](https://groups.google.com/forum/#!topic/repo-discuss/43juvD1qGIQ))
 ***
 
-#### Build
-##### Kernel
+## Build
+### Kernel
 
 
 1. make kernel + dtb. toolchain comes with android-x86.
@@ -36,7 +43,7 @@
     cat arch/arm/boot/zImage arch/arm/boot/dts/qcom-apq8064-ifc6410.dtb > zImage-dtb
 ```
 (NOTE: replace `~/devel/android-x86` with path to your android-x86 checkout)
-#####Android-x86. 
+### Android-x86. 
 takes time (~8h for me).
 ```
     cd android-x86
@@ -44,8 +51,8 @@ takes time (~8h for me).
     lunch mini_armv7a_neon-userdebug
     USE_CCACHE=1 make -j8 TARGET_PREBUILT_KERNEL=<path-to-zImage-dtb> BOARD_GPU_DRIVERS=freedreno libGLES_mesa gralloc.drm
 ```
-#### Prepare images
-##### boot.img
+## Prepare images
+### boot.img
 ```
 mv qualcomm-android-init/init* android-x86/out/target/product/armv7-a-neon/root
 mv qualcomm-android-init/fstab* android-x86/out/target/product/armv7-a-neon/root
@@ -61,10 +68,10 @@ abootimg --create qcom-boot.img -k <zImage-dtb> -r qcom-ramdisk.img -f <qualcomm
 ```
 This creates `qcom-boot.img`
 
-##### system_ext4.img
+### system_ext4.img
 call `qualcomm-android-init/mksystem.sh` from android-x86/out/target/product/armv7-a-neon/
 
-#### Flash images
+## Flash images
 Boot IFC6410 into fastboot mode by holding SW4 during power up.
 
 ```
