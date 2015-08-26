@@ -32,9 +32,10 @@
 ```
     cd kernel
     make ARCH=arm CROSS_COMPILE=~/devel/android-x86/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi- qcom_defconfig
-    make -j16
+    make ARCH=arm CROSS_COMPILE=~/devel/android-x86/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi- -j16 zImage dtbs
     cat arch/arm/boot/zImage arch/arm/boot/dts/qcom-apq8064-ifc6410.dtb > zImage-dtb
 ```
+(NOTE: replace `~/devel/android-x86` with path to your android-x86 checkout)
 #####Android-x86. 
 takes time (~8h for me).
 ```
