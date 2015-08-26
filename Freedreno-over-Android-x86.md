@@ -51,8 +51,8 @@ takes time (~8h for me).
     cd android-x86
     source build/envsetup.sh
     lunch mini_armv7a_neon-userdebug
-    make -j8 TARGET_PREBUILT_KERNEL=<path-to-zImage-dtb>
-    BOARD_GPU_DRIVERS=freedreno make -j8 libGLES_mesa gralloc.drm
+    make -j8 TARGET_PREBUILT_KERNEL=<path-to-zImage-dtb> BOARD_GPU_DRIVERS=freedreno
+    make -j8 TARGET_PREBUILT_KERNEL=<path-to-zImage-dtb> BOARD_GPU_DRIVERS=freedreno libGLES_mesa gralloc.drm
 ```
 ## Prepare images
 ### boot.img
