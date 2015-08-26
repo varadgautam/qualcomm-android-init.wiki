@@ -24,7 +24,6 @@ sudo dnf install libstdc++.i686 libgcc.i686 zlib.i686 glibc.i686
 5. ` git clone http://anongit.freedesktop.org/git/mesa/drm.git`
 5. edit qualcomm-android-init/local_manifests/ms.xml to point to cloned mesa, drm_gralloc and drm, move local_manifests to android-x86/.repo
 6. `repo sync` again to get mesa, drm_gralloc and drm under android-x86 directory
-7. `mv android-x86/drm_gralloc android-x86/hardware/drm_gralloc`
 6. clone [integration-linux-qcomlt](https://git.linaro.org/landing-teams/working/qualcomm/kernel.git) (4.2; 5a8a0b0 tested)
 
 ### Patch sources
