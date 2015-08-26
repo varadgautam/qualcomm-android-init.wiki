@@ -29,6 +29,7 @@ sudo dnf install libstdc++.i686 libgcc.i686 zlib.i686 glibc.i686
 ### Patch sources
 1. apply `qualcomm-android-init/kernel-*` over kernel to disable GPU auth and get logger.
 2. apply `qualcomm-android-init/kitkat-x86-hacks-ifc6410.patch` to android-x86 ([use this](https://groups.google.com/forum/#!topic/repo-discuss/43juvD1qGIQ))
+3. apply `qualcomm-android-init/libpixelflinger*` to android-x86/system/core
 ***
 
 ## Build
