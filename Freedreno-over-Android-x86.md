@@ -60,7 +60,10 @@ takes time (~8h for me).
 mv qualcomm-android-init/init* android-x86/out/target/product/armv7-a-neon/root
 mv qualcomm-android-init/fstab* android-x86/out/target/product/armv7-a-neon/root
 ```
-make initrd:
+*make initrd:*
+
+TODO: android init seems picky about file permisions (with good reason).. you might need to fix things up so that *.prop and *.rc have permissions 0644.
+
 ```
 cd android-x86/out/target/product/armv7-a-neon/root
 find . | cpio -o -H newc | gzip > ../qcom-ramdisk.img
@@ -72,6 +75,9 @@ abootimg --create qcom-boot.img -k <zImage-dtb> -r qcom-ramdisk.img -f <qualcomm
 This creates `qcom-boot.img`
 
 ### system_ext4.img
+
+TODO: gralloc.drm.so ends up in /system/lib but needs to be moved to /system/lib/hw
+
 call `qualcomm-android-init/mksystem.sh` from android-x86/out/target/product/armv7-a-neon/
 
 ## Flash images
